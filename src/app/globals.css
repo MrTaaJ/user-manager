@@ -48,11 +48,6 @@ body {
   box-shadow: 0px 0px 0px 2px #ffffff, 0px 0px 0px 4px #f53d6b;
 }
 
-.outlined-button,
-.outlined-error-button {
-  box-shadow: 0px 1px 2px 0px #1212170d;
-}
-
 .outlined-button:active,
 .text-button:active {
   box-shadow: 0px 0px 0px 2px #ffffff, 0px 0px 0px 4px #7047eb;
@@ -63,18 +58,9 @@ body {
   box-shadow: 0px 0px 0px 2px #ffffff, 0px 0px 0px 4px #f53d6b;
 }
 
-.input-border {
-  box-shadow: 0px 1px 2px 0px #12376914, 0px 0px 0px 1px #09194821;
-}
-
 .input-border:active,
 .input-border:focus,
 .input-border:has(input:focus) {
   box-shadow: 0px 1px 2px 0px #322ca066, 0px 0px 0px 1px #5f57ff,
     0px 0px 0px 2px #ffffff, 0px 0px 0px 3px #5f57ff52;
-}
-
-.input-border-error {
-  box-shadow: 0px 1px 2px 0px #96132c52, 0px 0px 0px 1px #df1c41,
-    0px 0px 0px 2px #ffffff, 0px 0px 0px 3px #df1c413d;
 }

@@ -12,8 +12,3 @@ declare interface SubmitButtonProps extends ButtonProps {
 declare interface InputProps extends React.ComponentPropsWithoutRef<"input"> {
   error?: boolean;
 }
-
-declare interface TextareaProps
-  extends React.ComponentPropsWithoutRef<"textarea"> {
-  error?: boolean;
-}
