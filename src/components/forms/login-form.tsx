@@ -16,7 +16,7 @@ import { ClipLoader } from "react-spinners";
 import { useAuth } from "@/contexts/auth-context";
 import { TLoginUserData } from "@/types/auth";
 
-function LoginForm () {
+function LoginForm() {
   const [togglePassword, setTogglePassword] = useState(false);
 
   const router = useRouter();
@@ -60,7 +60,8 @@ function LoginForm () {
   });
 
   function onSubmit(data: TLoginSchema) {
-    login(data);
+    console.log(data);
+    router.replace("/dashboard");
   }
 
   return (
@@ -146,5 +147,5 @@ function LoginForm () {
       </div>
     </form>
   );
-};
+}
 export default LoginForm;
