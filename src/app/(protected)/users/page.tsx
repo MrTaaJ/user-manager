@@ -67,7 +67,7 @@ function SettingsPageComponent() {
       subtitle="Manage all users on the platform."
     >
       <section className="w-full bg-transparent flex flex-col gap-6">
-        <div className="w-full p-5 rounded-lg bg-[#FAF7F8] flex flex-col md:flex-row md:items-center gap-5">
+        <div className="w-full p-5 rounded-lg bg-gray-100 flex flex-col md:flex-row md:items-center gap-5">
           <Input
             type="text"
             placeholder="Enter name or email"

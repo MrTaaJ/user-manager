@@ -119,7 +119,7 @@ export default function UsersTable({
   return (
     <div className="w-full">
       <div className="overflow-x-auto">
-        <table className="w-full min-w-full">
+        <table className="w-full min-w-[400px]">
           <thead>
             {table.getHeaderGroups().map((headerGroup) => (
               <tr key={headerGroup.id} className="bg-transparent">
@@ -127,7 +127,7 @@ export default function UsersTable({
                   <th
                     key={header.id}
                     colSpan={header.colSpan}
-                    className="px-4 border-b-[1px] border-[#EBEBEF]"
+                    className="px-4 border-b-[1px] border-gray-200"
                   >
                     {header.isPlaceholder
                       ? null
@@ -146,7 +146,7 @@ export default function UsersTable({
                 {row.getVisibleCells().map((cell) => (
                   <td
                     key={cell.id}
-                    className="px-4 border-b-[1px] border-[#EBEBEF]"
+                    className="px-4 border-b-[1px] border-gray-200"
                   >
                     {flexRender(cell.column.columnDef.cell, cell.getContext())}
                   </td>
