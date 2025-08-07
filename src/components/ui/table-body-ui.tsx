@@ -8,7 +8,9 @@ export function TableHeader({
   className?: string;
 }) {
   return (
-    <p className={`text-base text-gray-500 font-medium py-3 ${className}`}>
+    <p
+      className={`text-xs text-left text-gray-500 font-medium py-3 ${className}`}
+    >
       {title}
     </p>
   );

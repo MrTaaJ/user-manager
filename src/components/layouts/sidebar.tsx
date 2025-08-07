@@ -13,56 +13,54 @@ import Logo from "../logo";
 import CancelIcon from "@/icons/cancel-icon";
 import ReportIcon from "@/icons/report-icon";
 import SettingIcon from "@/icons/setting-icon";
+import UserIcon from "@/icons/user-icon";
 
 type NavLink = {
   title: string;
   icon: ReactElement;
   path: string;
+  visible: string[];
 };
 
 export default function SideBar({ handleClose }: { handleClose?: () => void }) {
-  const pathname = usePathname();
-
   const { isLoggedIn, isLoading } = useAuth();
 
-  const navLinks: NavLink[] = useMemo(() => {
-    if (pathname && pathname.includes("admin")) {
-      return [
-        {
-          title: "Dashboard",
-          path: "/admin/dashboard",
-          icon: <DashboardIcon />,
-        },
-      ];
-    }
+  const navLinks: NavLink[] = [
+    {
+      title: "Dashboard",
+      path: "/dashboard",
+      icon: <DashboardIcon />,
+      visible: ["admin", "user"],
+    },
 
-    return [
-      {
-        title: "Dashboard",
-        path: "/dashboard",
-        icon: <DashboardIcon />,
-      },
+    {
+      title: "Reports",
+      path: "/reports",
+      icon: <ReportIcon />,
+      visible: ["admin", "user"],
+    },
 
-      {
-        title: "Reports",
-        path: "/reports",
-        icon: <ReportIcon />,
-      },
+    {
+      title: "Users",
+      path: "/users",
+      icon: <UserIcon />,
+      visible: ["admin"],
+    },
 
-      {
-        title: "Settings",
-        path: "/settings",
-        icon: <SettingIcon />,
-      },
-    ];
-  }, [pathname]);
+    {
+      title: "Settings",
+      path: "/settings",
+      icon: <SettingIcon />,
+      visible: ["admin", "user"],
+    },
+  ];
 
   //   if (isLoading && !isLoggedIn) {
   //     return <div></div>;
   //   }
 
   return (
-    <div className="flex w-full h-full flex-col items-start justify-between py-8 px-4 bg-[#F7F7F7] rounded-l-[0px] md:rounded-l-[30px] rounded-r-[30px]">
+    <div className="flex w-full h-full flex-col items-start justify-between py-8 px-4 bg-gray-50 md:bg-none rounded-r-[30px] md:rounded-r-[0px] ">
       <div className="w-full flex-1 flex flex-col items-start gap-8">
         <div className="w-full flex items-center justify-between">
           <Logo link="/dashboard" />
@@ -78,9 +76,13 @@ export default function SideBar({ handleClose }: { handleClose?: () => void }) {
         </div>
 
         <nav className="w-full flex flex-col items-start gap-1 ">
-          {navLinks.map((nav, index) => (
-            <NavLink key={index} navLink={nav} />
-          ))}
+          {navLinks.map((nav, index) => {
+            if (nav.visible.includes("admin")) {
+              return (
+                <NavLink key={index} navLink={nav} handleClose={handleClose} />
+              );
+            }
+          })}
         </nav>
       </div>
 
@@ -89,21 +91,28 @@ export default function SideBar({ handleClose }: { handleClose?: () => void }) {
   );
 }
 
-function NavLink({ navLink }: { navLink: NavLink }) {
+function NavLink({
+  navLink,
+  handleClose,
+}: {
+  navLink: NavLink;
+  handleClose?: () => void;
+}) {
   const pathname = usePathname();
 
   return (
     <Link
+      onClick={handleClose}
       href={navLink.path}
-      className={`group w-full flex gap-4 items-center rounded-[30px] px-5 py-2 hover:text-[#FFFFFF] hover:bg-red-800 cursor-pointer ${
+      className={`group w-full flex gap-4 items-center rounded-[30px] px-5 py-2 hover:text-red-800 hover:bg-gray-200 cursor-pointer ${
         pathname.includes(navLink.path)
-          ? "text-[#FFFFFF] bg-red-800"
+          ? "text-red-800 bg-gray-200"
           : "text-gray-950 bg-transparent"
       }`}
     >
       <div
-        className={`size-6 group-hover:text-[#FFFFFF] ${
-          pathname.includes(navLink.path) ? "text-[#FFFFFF]" : "text-gray-950"
+        className={`size-6 group-hover:text-red-800 ${
+          pathname.includes(navLink.path) ? "text-red-800" : "text-gray-950"
         } `}
       >
         {navLink.icon}
@@ -119,7 +128,7 @@ function UserInfoButton() {
   const { user, setUser } = useAuth();
 
   function handleLogout() {
-    Cookies.remove("radivox_token");
+    Cookies.remove("user_manager_token");
     setUser(null);
     router.push(`/`);
   }
@@ -151,9 +160,7 @@ function UserInfoButton() {
         variant="text"
         className="w-fit size-6 text-gray-950 hover:text-red-600 hover:!bg-none"
       >
-        {/* <div className="size-6"> */}
         <LogoutIcon />
-        {/* </div> */}
       </Button>
     </div>
   );

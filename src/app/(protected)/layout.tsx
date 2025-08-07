@@ -4,6 +4,7 @@ import SideBar from "@/components/layouts/sidebar";
 import { useAuth } from "@/contexts/auth-context";
 import { useModalComponentContext } from "@/contexts/modal-component-context";
 import { useModalContext } from "@/contexts/modal-context";
+import BellIcon from "@/icons/bell-icon";
 import HamburgerIcon from "@/icons/hamburger-icon";
 import { useRouter } from "next/navigation";
 import { useState } from "react";
@@ -31,8 +32,8 @@ export default function ProtectedLayout({
 
   return (
     <>
-      <div className="w-[100dvw] h-[100dvh] flex flex-col md:flex-row gap-0 md:gap-5 overflow-hidden py-0 px-5 md:py-8 md:px-6 bg-gray-300 md:bg-white">
-        <header className="w-full flex md:hidden items-center justify-between sticky top-5 z-20 px-3 py-2.5 rounded-[50px] bg-white">
+      <div className="w-[100dvw] h-[100dvh] flex flex-col md:flex-row gap-0 overflow-hidden px-5 md:px-0">
+        <header className="w-full flex md:hidden items-center justify-between sticky top-5 z-20 px-5 py-2.5 rounded-[50px] bg-gray-100">
           <div className="flex flex-col gap-0">
             <p className="text-xs text-[#202224] font-semibold">Welcome Back</p>
 
@@ -41,14 +42,22 @@ export default function ProtectedLayout({
             </h1>
           </div>
 
-          <button
-            onClick={() => setIsOpen(true)}
-            className="size-10 bg-gray-300 rounded-full flex justify-center items-center cursor-pointer"
-          >
-            <span className="size-6 text-[#000000]">
-              <HamburgerIcon />
-            </span>
-          </button>
+          <div className="flex items-center gap-3">
+            <button className="group size-6 rounded-full md:flex justify-center items-center cursor-pointer">
+              <span className="size-6 text-gray-500 group-hover:text-gray-700">
+                <BellIcon />
+              </span>
+            </button>
+
+            <button
+              onClick={() => setIsOpen(true)}
+              className="size-10 bg-gray-300 rounded-full flex justify-center items-center cursor-pointer"
+            >
+              <span className="size-6 text-[#000000]">
+                <HamburgerIcon />
+              </span>
+            </button>
+          </div>
         </header>
 
         <section
@@ -76,7 +85,7 @@ export default function ProtectedLayout({
         </div>
 
         {/* Main Content */}
-        <main className="flex-1 w-full h-full flex justify-center items-start rounded-0 md:rounded-[30px] bg-gray-300 pt-10 md:py-6">
+        <main className="flex-1 w-full h-full flex justify-center items-start pt-10 md:py-6">
           {children}
         </main>
       </div>
